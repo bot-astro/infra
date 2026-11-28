@@ -9,6 +9,7 @@ resources:
   - pdb.yml
 
 patches:
+  - path: env.yml
   - path: version.yml
   - path: resources.yml
   - path: replicas.yml

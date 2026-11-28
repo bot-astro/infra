@@ -30,8 +30,10 @@ spec:
             - name: management
               containerPort: 9102
           envFrom:
+            # only SENTRY_DSN, the server runs without it
             - secretRef:
                 name: mcp-server-config
+                optional: true
           env:
             - name: MCP_PORT
               value: "9002"
