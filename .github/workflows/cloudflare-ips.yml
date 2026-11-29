@@ -1,14 +1,11 @@
 name: Cloudflare IPs
 
 on:
-  pull_request:
-    paths:
-      - apps/api-central/base/middleware.yml
-      - .github/workflows/cloudflare-ips.yml
   push:
     branches: [master]
     paths:
       - apps/api-central/base/middleware.yml
+      - .github/workflows/cloudflare-ips.yml
   # Cloudflare rarely changes its ranges, the schedule catches it when they do
   schedule:
     - cron: "0 6 * * 1"
