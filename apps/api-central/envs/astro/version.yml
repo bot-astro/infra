@@ -7,4 +7,4 @@ spec:
     spec:
       containers:
         - name: api-central
-          image: ghcr.io/bot-astro/api-central:0dfac381e6389e4d1450c0702da0a2aeeb5eee75
+          image: ghcr.io/bot-astro/api-central:4275a932f85d3f2f138d381af9843a80a3b82e22
