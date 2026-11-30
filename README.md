@@ -7,7 +7,7 @@ The IaC is in a personal repository: [gport](https://github.com/Giuliopime/gport
 ArgoCD watches `apps/*/envs/*` and deploys each folder in the namespace named after the env (`astro`, `astro-staging`).  
 Semaphore updates the `version.yml` of each app when it deploys, you shouldn't need to touch that by hand.  
 Staging is kept at 0 replicas to save money, to use it set `replicas: 1` (and `suspend: false` for the cronjob) in `apps/*/envs/astro-staging`, and put it back afterwards.
-The cluster itself (Hetzner, ArgoCD, sealed-secrets, nginx, cert-manager) lives in `Giuliopime/gport`.
+The cluster itself (Hetzner, ArgoCD, sealed-secrets, Traefik, cert-manager) lives in `Giuliopime/gport`.
 
 #### secrets management
 Configs and secrets of the apps are in [Infisical](https://infisical.com), the Infisical operator syncs them in the cluster (see the `infisical-secret.yml` files).  

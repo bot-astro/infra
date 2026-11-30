@@ -1,0 +1,40 @@
+name: Cloudflare IPs
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - apps/api-central/base/middleware.yml
+      - .github/workflows/cloudflare-ips.yml
+  # Cloudflare rarely changes its ranges, the schedule catches it when they do
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare the allow list with Cloudflare's ranges
+        run: |
+          set -euo pipefail
+          curl -fsS https://api.cloudflare.com/client/v4/ips \
+            | jq -r '.result.ipv4_cidrs[], .result.ipv6_cidrs[]' | sort > expected.txt
+          yq -r 'select(.metadata.name == "api-central-cloudflare-only") | .spec.ipAllowList.sourceRange[]' \
+            apps/api-central/base/middleware.yml | sort > actual.txt
+
+          if [ ! -s expected.txt ] || [ ! -s actual.txt ]; then
+            echo "::error::Empty IP list, the Cloudflare API response or the middleware format changed"
+            exit 1
+          fi
+
+          if ! diff -u actual.txt expected.txt; then
+            echo "::error file=apps/api-central/base/middleware.yml::The api-central-cloudflare-only ranges differ from https://www.cloudflare.com/ips (- remove, + add)"
+            exit 1
+          fi
+          echo "The allow list matches Cloudflare's $(wc -l < expected.txt) ranges"

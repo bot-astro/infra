@@ -44,7 +44,7 @@ locals {
     prod = {
       infisical_env = "prod"
       cdn_domain    = "cdn.astro-bot.space"
-      hosts         = ["api", "support-bot"]
+      hosts         = ["api", "support-bot", "mcp"]
     }
     staging = {
       infisical_env = "staging"
@@ -133,4 +133,13 @@ resource "cloudflare_dns_record" "app" {
   ttl     = 1
   proxied = true
   content = var.ingress_ipv4
+}
+
+# proves to the MCP Registry that we own the space.astro-bot/* namespace, the private key is MCP_REGISTRY_KEY in Infisical prod /ci
+resource "cloudflare_dns_record" "mcp_registry" {
+  zone_id = var.cloudflare_zone_id
+  name    = "astro-bot.space"
+  type    = "TXT"
+  ttl     = 1
+  content = "\"v=MCPv1; k=ed25519; p=uhMPeVzuHy+34U+h9QOeiSuZTILg8tnAMlByPo4OLIo=\""
 }
