@@ -7,4 +7,4 @@ spec:
     spec:
       containers:
         - name: bot
-          image: ghcr.io/bot-astro/bot:88d62535711b154ba56914fa7e365d2afc45022f
+          image: ghcr.io/bot-astro/bot:a142b5bffc7d51c3f4f68f5fae4dc70c17eb164e
