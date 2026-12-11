@@ -7,4 +7,4 @@ spec:
     spec:
       containers:
         - name: mcp-server
-          image: ghcr.io/bot-astro/mcp-server:7ccc6b321ec61f1d8d818beeb4e0c26e260a131c
+          image: ghcr.io/bot-astro/mcp-server:a142b5bffc7d51c3f4f68f5fae4dc70c17eb164e
