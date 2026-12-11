@@ -9,4 +9,4 @@ spec:
         spec:
           containers:
             - name: entitlements-expiration-job
-              image: ghcr.io/bot-astro/entitlements-expiration-job:0dfac381e6389e4d1450c0702da0a2aeeb5eee75
+              image: ghcr.io/bot-astro/entitlements-expiration-job:a142b5bffc7d51c3f4f68f5fae4dc70c17eb164e
